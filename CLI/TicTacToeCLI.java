@@ -25,7 +25,8 @@ public class TicTacToeCLI {
             System.out.println();
             System.out.println(currentPlayer.getName() + "'s turn");
 
-            engine.makeMove(currentPlayer.makeMove(engine.getBoard()));
+            var move = currentPlayer.makeMove(engine.getBoard());
+            engine.makeMove(move);
         }
 
         engine.getBoard().printBoard();

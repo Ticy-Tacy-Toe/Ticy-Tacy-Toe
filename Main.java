@@ -6,7 +6,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        TicTacToeCLI cli = new TicTacToeCLI();
+        var cli = new TicTacToeCLI();
         cli.start();
     }
 }

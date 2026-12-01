@@ -23,7 +23,6 @@ public class HumanPlayer extends Player {
         String input = scanner.nextLine();
 
         String[] parts = input.split(",");
-
         int row = Integer.parseInt(parts[0].trim()) - 1;
         int column = Integer.parseInt(parts[1].trim()) - 1;
 
