@@ -354,15 +354,22 @@ public class GameSequence {
 
     private void processMove(String message) {
         String player = extractValue(message, "PLAYER");
-        String serverMove = extractValue(message, "CHOOSE");
+        String serverChoose = extractValue(message, "CHOOSE");
+        String serverMove = extractValue(message, "MOVE");
 
-        if (player == null || serverMove == null) {
+        if (player == null || (serverMove == null && serverChoose  == null)) {
             System.out.println("Could not read the server's move.");
             return;
         }
 
         try {
-            int position = Integer.parseInt(serverMove);
+            int position;
+            if (serverMove == null)
+                position = Integer.parseInt(serverChoose);
+            else
+                position = Integer.parseInt(serverMove);
+
+
 
             if (position < 0 || position > 8) {
                 System.out.println(
