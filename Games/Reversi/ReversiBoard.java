@@ -7,6 +7,8 @@ public class ReversiBoard implements Board{
 
     private final String [][] board;
     private String currentPlayer;
+    private static final String BLACK = "B";
+    private static final String WHITE = "W";    
 
     private static final int[][] DIRECTIONS = {
         {-1, -1}, {-1, 0}, {-1, 1},
