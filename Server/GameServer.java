@@ -31,7 +31,7 @@ public class GameServer {
     }
 
     public void move(int move) {
-        connection.sendMessage("move " + move);
+        connection.sendMessage("choose " + move);
     }
 
     public void forfeit() {
