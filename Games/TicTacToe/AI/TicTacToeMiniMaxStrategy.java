@@ -10,13 +10,13 @@ public class TicTacToeMiniMaxStrategy implements AIStrategy<TicTacToeBoard> {
 
     private final char mySymbol;
     private final char opponentSymbol;
-    
+
     public TicTacToeMiniMaxStrategy(char mySymbol, char opponentSymbol) {
         this.mySymbol = mySymbol;
         this.opponentSymbol = opponentSymbol;
     }
-    
-    @Override 
+
+    @Override
     public TicTacToeMove determineMove(TicTacToeBoard board) {
         int[] move = bestMove(board, mySymbol, opponentSymbol);
 
@@ -122,7 +122,6 @@ public class TicTacToeMiniMaxStrategy implements AIStrategy<TicTacToeBoard> {
             if (rowWinner != ' ') {
                 return rowWinner;
             }
-
             char colWinner = lineWinner(
                     grid[0][i],
                     grid[1][i],
