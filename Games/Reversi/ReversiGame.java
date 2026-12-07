@@ -23,7 +23,8 @@ public class ReversiGame implements Game {
         this.currentPlayer = player1;
 
     }
-
+        
+    
     @Override
     public boolean makeMove(Move move) {
         if (state != GameState.PLAYING) {
@@ -31,7 +32,7 @@ public class ReversiGame implements Game {
         }
 
         String color = getColor(currentPlayer);
-        if (!board.isValidMove(move.getRow(), move.getColumn(), color)) {
+        if (!board.checkMove(move.getRow(), move.getColumn(), color.charAt(0))) {
             return false;
         }
 
