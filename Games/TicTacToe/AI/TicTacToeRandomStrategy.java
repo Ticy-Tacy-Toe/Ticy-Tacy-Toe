@@ -17,10 +17,12 @@ public class TicTacToeRandomStrategy implements AIStrategy<TicTacToeBoard> {
         int row;
         int column;
 
+        char playerSymbol = 'X';
+
         do { 
             row = (int) (Math.random() * 3);
             column = (int) (Math.random() * 3);
-        } while (!board.checkMove(row, column));
+        } while (!board.checkMove(row, column, playerSymbol));
 
         return new int[]{row, column};
         

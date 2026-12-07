@@ -30,17 +30,15 @@ public class TicTacToeGame implements Game {
         if (state != GameState.PLAYING) {
             return false;
         }
-
-        if (!board.checkMove(move.getRow(), move.getColumn())) {
-            return false;
-        }
-
         char symbol;
 
         if (currentPlayer == player1) {
             symbol = 'X';
         } else {
             symbol = 'O';
+        }
+        if (!board.checkMove(move.getRow(), move.getColumn(),symbol)) {
+            return false;
         }
 
         board.doMove(move, symbol);
@@ -65,7 +63,6 @@ public class TicTacToeGame implements Game {
 
         return true;
     }
-
 
     private void switchPlayer() {
         if (currentPlayer == player1) {
