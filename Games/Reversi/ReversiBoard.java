@@ -2,11 +2,12 @@ package TicyTacyToe.Games.Reversi;
 
 import TicyTacyToe.Engine.Board;
 import TicyTacyToe.Engine.Move;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ReversiBoard implements Board{
 
     private final String [][] board;
-    private String currentPlayer;
     public static final String BLACK = "B";
     public static final String WHITE = "W";    
 
@@ -43,7 +44,6 @@ public class ReversiBoard implements Board{
         board[4][4] = WHITE;
         board[3][4] = BLACK;
         board[4][3] = BLACK;
-        currentPlayer = BLACK;
     }
 
     @Override
@@ -53,7 +53,7 @@ public class ReversiBoard implements Board{
 
     @Override
     public boolean checkWin() {
-        return countStones(BLACK) != countStones(WHITE);
+        return checkFull() || (!hasValidMove(BLACK) && !hasValidMove(WHITE));
     }
 
     public boolean checkDraw() {
@@ -73,8 +73,21 @@ public class ReversiBoard implements Board{
     }
 
     @Override
-    public boolean checkMove(int row, int column) {
-        return isValidMove(row, column, currentPlayer);
+    public boolean checkMove(int row, int column, char playerSymbol) {
+
+        String player = String.valueOf(playerSymbol);
+
+        if (!isOnBoard(row, column) || !board[row][column].equals(" ")) {
+            return false;
+        }
+        for (int[] direction : DIRECTIONS) {
+            int rowStep = direction[0];
+            int columnStep = direction[1];
+            if (countFlips(row, column, rowStep, columnStep, player) > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -83,7 +96,7 @@ public class ReversiBoard implements Board{
         int column = move.getColumn();
         String player = String.valueOf(playerSymbol);
         
-        if (!isValidMove(row, column, player)) {
+        if (!checkMove(row, column, player.charAt(0))) {
             return;
         }
 
@@ -99,16 +112,22 @@ public class ReversiBoard implements Board{
             }
         }
     }
-
+    
     public boolean hasValidMove(String player) {
+        return !getValidMoves(player).isEmpty();
+    }
+
+    public List<ReversiMove> getValidMoves(String player) {
+        List<ReversiMove> moves = new ArrayList<>();
+
         for (int row = 0; row < 8; row++) {
             for (int column = 0; column < 8; column++) {
-                if (isValidMove(row, column, player)) {
-                    return true;
+                if (checkMove(row, column, player.charAt(0))) {
+                    moves.add(new ReversiMove(row, column));
                 }
             }
         }
-        return false;
+        return moves;
     }
 
     public int countStones(String player) {
@@ -121,20 +140,6 @@ public class ReversiBoard implements Board{
             }
         }
         return count;
-    }
-
-    public boolean isValidMove(int row, int column, String player) {
-        if (!isOnBoard(row, column) || !board[row][column].equals(" ")) {
-            return false;
-        }
-        for (int[] direction : DIRECTIONS) {
-            int rowStep = direction[0];
-            int columnStep = direction[1];
-            if (countFlips(row, column, rowStep, columnStep, player) > 0) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private int countFlips(int row, int column, int rowStep, int columnStep, String player) {
