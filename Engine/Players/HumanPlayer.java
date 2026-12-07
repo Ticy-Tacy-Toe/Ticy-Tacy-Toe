@@ -22,10 +22,20 @@ public class HumanPlayer extends Player {
 
         String input = scanner.nextLine();
 
-        String[] parts = input.split(",");
-        int row = Integer.parseInt(parts[0].trim()) - 1;
-        int column = Integer.parseInt(parts[1].trim()) - 1;
+        try {
+            String[] parts = input.split(",");
 
-        return new TicTacToeMove(row, column);
+            if (parts.length != 2) {
+                return new TicTacToeMove(-1, -1);
+            }
+
+            int row = Integer.parseInt(parts[0].trim()) - 1;
+            int column = Integer.parseInt(parts[1].trim()) - 1;
+
+            return new TicTacToeMove(row, column);
+
+        } catch (NumberFormatException e) {
+            return new TicTacToeMove(-1, -1);
+        }
     }
 }

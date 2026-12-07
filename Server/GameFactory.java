@@ -95,4 +95,44 @@ public class GameFactory {
 
         System.out.println("Game ended.");
     }
+
+    private static void printBoard(String[][] board) {
+
+        System.out.println();
+        System.out.println("-------------");
+
+        for (int row = 0; row < 3; row++) {
+
+            System.out.print("| ");
+
+            for (int column = 0; column < 3; column++) {
+                System.out.print(board[row][column] + " | ");
+            }
+
+            System.out.println();
+            System.out.println("-------------");
+        }
+
+        System.out.println();
+    }
+
+    private static String getValue(String message, String key) {
+
+        String search = key + ": \"";
+        int start = message.indexOf(search);
+
+        if (start == -1) {
+            return null;
+        }
+
+        start += search.length();
+
+        int end = message.indexOf("\"", start);
+
+        if (end == -1) {
+            return null;
+        }
+
+        return message.substring(start, end);
+    }
 }

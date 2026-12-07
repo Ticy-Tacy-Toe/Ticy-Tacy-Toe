@@ -99,7 +99,7 @@ public class TicTacToeBoard implements Board {
     }
 
     @Override
-    public boolean checkMove(int row, int column) {
+    public boolean checkMove(int row, int column, char symbol) {
         if (row < 0 || row >= 3 || column < 0 || column >= 3) {
             return false;
         }
@@ -112,7 +112,7 @@ public class TicTacToeBoard implements Board {
         int row = move.getRow();
         int column = move.getColumn();
 
-        if (checkMove(row, column)) {
+        if (checkMove(row, column, playerSymbol)) {
             board[row][column] = String.valueOf(playerSymbol);
         }
     }
