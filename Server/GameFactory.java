@@ -5,8 +5,10 @@ import java.util.Scanner;
 
 import TicyTacyToe.Engine.GameEngine;
 import TicyTacyToe.Engine.Move;
+import TicyTacyToe.Engine.Players.AIPlayer;
 import TicyTacyToe.Engine.Players.HumanPlayer;
 import TicyTacyToe.Engine.Players.Player;
+import TicyTacyToe.Games.TicTacToe.AI.TicTacToeMiniMaxStrategy;
 import TicyTacyToe.Games.TicTacToe.TicTacToeGame;
 import TicyTacyToe.Games.TicTacToe.TicTacToeMove;
 
@@ -21,10 +23,20 @@ public class GameFactory {
 
         GameServer gameServer = new GameServer(username);
 
-        // Create game engine
-        Player player1 = new HumanPlayer("Player 1", 1);
-        Player player2 = new HumanPlayer("Player 2", 2);
+        // Create players
+        Player player1 = new AIPlayer(
+                "Player 1",
+                1,
+                new TicTacToeMiniMaxStrategy('X', 'O')
+        );
 
+        Player player2 = new AIPlayer(
+                "Player 2",
+                2,
+                new TicTacToeMiniMaxStrategy('O', 'X')
+        );
+
+        // Create game engine
         TicTacToeGame game = new TicTacToeGame(player1, player2);
         GameEngine engine = new GameEngine(game);
 
@@ -59,8 +71,15 @@ public class GameFactory {
                 try {
 
                     // Extract player name
+                    int playerIndex = message.indexOf("PLAYER:");
+
+                    if (playerIndex == -1) {
+                        System.out.println("Player field not found.");
+                        continue;
+                    }
+
                     String playerName = message.substring(
-                            message.indexOf("PLAYER:") + 7
+                            playerIndex + 7
                     ).split("[,}]")[0].replace("\"", "").trim();
 
                     // Determine which field contains the move
@@ -122,55 +141,80 @@ public class GameFactory {
 
                 engine.getBoard().printBoard();
 
-                System.out.print("Your move (row,column): ");
+                // Get current player from game
+                Player currentPlayer = game.getCurrentPlayer();
 
-                String input = scanner.nextLine();
+                Move move;
 
-                String[] coordinates = input.split(",");
+                if (currentPlayer instanceof AIPlayer) {
 
-                if (coordinates.length != 2) {
+                    // AI makes its move
                     System.out.println(
-                            "Invalid input. Use row,column (for example 1,2)."
+                            currentPlayer.getName() + " is thinking..."
                     );
-                    continue;
-                }
 
-                try {
+                    move = currentPlayer.makeMove(engine.getBoard());
 
-                    int row = Integer.parseInt(coordinates[0].trim());
-                    int column = Integer.parseInt(coordinates[1].trim());
+                } else {
 
-                    if (row < 1 || row > 3 || column < 1 || column > 3) {
+                    // Human player makes its move
+                    System.out.println(
+                            currentPlayer.getName() + "'s turn"
+                    );
+
+                    System.out.print("Your move (row,column): ");
+
+                    String input = scanner.nextLine();
+
+                    String[] coordinates = input.split(",");
+
+                    if (coordinates.length != 2) {
                         System.out.println(
-                                "Invalid move. Row and column must be between 1 and 3."
+                                "Invalid input. Use row,column (for example 1,2)."
                         );
                         continue;
                     }
 
-                    // Convert coordinates to server move (0-8)
-                    int serverMove = (row - 1) * 3 + (column - 1);
+                    try {
 
-                    // Create local Move object
-                    Move move = new TicTacToeMove(row - 1, column - 1);
+                        int row = Integer.parseInt(coordinates[0].trim());
+                        int column = Integer.parseInt(coordinates[1].trim());
 
-                    // Apply move to local engine
-                    if (!engine.makeMove(move)) {
-                        System.out.println("Invalid move. Try again.");
+                        if (row < 1 || row > 3 || column < 1 || column > 3) {
+                            System.out.println(
+                                    "Invalid move. Row and column must be between 1 and 3."
+                            );
+                            continue;
+                        }
+
+                        move = new TicTacToeMove(row - 1, column - 1);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println(
+                                "Invalid input. Use row,column (for example 1,2)."
+                        );
                         continue;
                     }
-
-                    // Display updated board
-                    engine.getBoard().printBoard();
-
-                    // Send move to server
-                    System.out.println("Sending move: " + serverMove);
-                    gameServer.move(serverMove);
-
-                } catch (NumberFormatException e) {
-                    System.out.println(
-                            "Invalid input. Use row,column (for example 1,2)."
-                    );
                 }
+
+                // Apply move to local engine
+                if (!engine.makeMove(move)) {
+                    System.out.println("Invalid move!");
+                    continue;
+                }
+
+                // Convert move to server format
+                TicTacToeMove ticTacToeMove = (TicTacToeMove) move;
+
+                int serverMove = ticTacToeMove.getRow() * 3
+                        + ticTacToeMove.getColumn();
+
+                // Display updated board
+                engine.getBoard().printBoard();
+
+                // Send move to server
+                System.out.println("Sending move: " + serverMove);
+                gameServer.move(serverMove);
             }
 
             else if (message.startsWith("SVR GAME WIN")) {
