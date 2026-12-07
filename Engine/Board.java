@@ -6,6 +6,6 @@ public interface Board {
     String[][] getBoard();
     boolean checkWin();
     boolean checkFull();
-    boolean checkMove(int row, int column);
+    boolean checkMove(int row, int column, char playerSymbol);
     void doMove(Move move, char playerSymbol);
 }
