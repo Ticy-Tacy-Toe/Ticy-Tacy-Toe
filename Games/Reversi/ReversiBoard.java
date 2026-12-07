@@ -7,8 +7,8 @@ public class ReversiBoard implements Board{
 
     private final String [][] board;
     private String currentPlayer;
-    private static final String BLACK = "B";
-    private static final String WHITE = "W";    
+    public static final String BLACK = "B";
+    public static final String WHITE = "W";    
 
     private static final int[][] DIRECTIONS = {
         {-1, -1}, {-1, 0}, {-1, 1},
@@ -123,7 +123,7 @@ public class ReversiBoard implements Board{
         return count;
     }
 
-    private boolean isValidMove(int row, int column, String player) {
+    public boolean isValidMove(int row, int column, String player) {
         if (!isOnBoard(row, column) || !board[row][column].equals(" ")) {
             return false;
         }
