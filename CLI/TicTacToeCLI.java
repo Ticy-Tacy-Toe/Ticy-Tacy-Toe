@@ -2,8 +2,10 @@ package TicyTacyToe.CLI;
 
 import TicyTacyToe.Engine.GameEngine;
 import TicyTacyToe.Engine.GameState;
+import TicyTacyToe.Engine.Players.AIPlayer;
 import TicyTacyToe.Engine.Players.HumanPlayer;
 import TicyTacyToe.Engine.Players.Player;
+import TicyTacyToe.Games.TicTacToe.AI.TicTacToeRandomStrategy;
 import TicyTacyToe.Games.TicTacToe.TicTacToeGame;
 
 public class TicTacToeCLI {
