@@ -1,81 +1,81 @@
-//package TicyTacyToe.CLI;
-//
-//import TicyTacyToe.CLI.ServerGameCLI;
-//import TicyTacyToe.Server.OnlineGameController;
-//import TicyTacyToe.Server.ServerConnection;
-//
-//import java.util.Scanner;
-//
-//public class MainMenuCLI {
-//
-//    private final ServerGameCLI serverGameCLI;
-//    private final Scanner scanner;
-//
-//    public MainMenuCLI(
-//            ServerConnection connection,
-//            Scanner scanner,
-//            String playerName,
-//            int playerMode
-//    ) {
-//        this.scanner = scanner;
-//
-//        OnlineGameController gameController =
-//                new OnlineGameController(
-//                        connection,
-//                        scanner,
-//                        playerName,
-//                        playerMode,
-//                        message -> System.out.println("\n" + message)
-//                );
-//
-//        this.serverGameCLI = new ServerGameCLI(
-//                gameController,
-//                scanner
-//        );
-//    }
-//
-//    public void start() {
-//        boolean running = true;
-//
-//        while (running) {
-//            System.out.println("\n=== Online Tic-Tac-Toe ===");
-//            System.out.println("1. Find a game");
-//            System.out.println("2. Challenge a player");
-//            System.out.println(
-//                    "3. Incoming challenges ("
-//                            + serverGameCLI.pendingChallengeCount() + ")"
-//            );
-//            System.out.println("4. Wait for tournament match");
-//            System.out.println("5. Quit");
-//            System.out.print("Choose an option: ");
-//
-//            String choice = scanner.nextLine().trim();
-//
-//            switch (choice) {
-//                case "1":
-//                    serverGameCLI.findGame();
-//                    break;
-//
-//                case "2":
-//                    serverGameCLI.challengePlayer();
-//                    break;
-//
-//                case "3":
-//                    serverGameCLI.handleIncomingChallenges();
-//                    break;
-//
-//                case "4":
-//                    serverGameCLI.waitForTournamentMatch();
-//                    break;
-//
-//                case "5":
-//                    running = false;
-//                    break;
-//
-//                default:
-//                    System.out.println("Invalid option.");
-//                    break;
-//            }
-//        }
-//    }
-//}
+
+package TicyTacyToe.CLI;
+
+import java.util.Scanner;
+
+import TicyTacyToe.Application.GameBuilder.GameType;
+import TicyTacyToe.Application.GameBuilder.PlayerType;
+
+public class MainMenuCLI {
+
+    private final Scanner scanner = new Scanner(System.in);
+
+    public boolean continuePlaying() {
+
+        System.out.println("\n===== MAIN MENU =====");
+        System.out.println("1. Continue");
+        System.out.println("2. Exit");
+
+        return getChoice(1, 2) == 1;
+    }
+
+    public boolean isOnline() {
+
+        System.out.println("\n===== GAME MODE =====");
+        System.out.println("1. Online");
+        System.out.println("2. Offline");
+
+        return getChoice(1, 2) == 1;
+    }
+
+    public GameType selectGame() {
+
+        System.out.println("\n===== SELECT GAME =====");
+        System.out.println("1. TicTacToe");
+        System.out.println("2. Reversi");
+
+        int choice = getChoice(1, 2);
+
+        return choice == 1 ? GameType.TICTACTOE : GameType.REVERSI;
+    }
+
+    public PlayerType selectPlayer(boolean online) {
+
+        System.out.println("\n===== SELECT " +
+                (online ? "YOUR PLAYER" : "YOUR OPPONENT") + " =====");
+
+        System.out.println("1. Human");
+        System.out.println("2. Random AI");
+        System.out.println("3. Minimax AI");
+
+        int choice = getChoice(1, 3);
+
+        return switch (choice) {
+            case 1 -> PlayerType.HUMAN;
+            case 2 -> PlayerType.RANDOM_AI;
+            case 3 -> PlayerType.MINIMAX_AI;
+            default -> throw new IllegalStateException();
+        };
+    }
+
+    private int getChoice(int min, int max) {
+
+        while (true) {
+
+            System.out.print("Choose an option: ");
+
+            try {
+                int choice = Integer.parseInt(scanner.nextLine());
+
+                if (choice >= min && choice <= max) {
+                    return choice;
+                }
+
+            } catch (NumberFormatException ignored) {
+                // Invalid input
+            }
+
+            System.out.println("Invalid choice. Try again.");
+        }
+    }
+}

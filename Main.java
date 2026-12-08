@@ -1,9 +1,10 @@
 package TicyTacyToe;
 
 import TicyTacyToe.Application.InterfaceType;
+import TicyTacyToe.Application.MainMenu;
 import TicyTacyToe.Application.StartUp;
-import TicyTacyToe.CLI.TicTacToeCLI;
-import TicyTacyToe.GUI.MainMenu;
+import TicyTacyToe.CLI.MainMenuCLI;
+import TicyTacyToe.GUI.MainMenuGUI;
 
 public class Main {
 
@@ -13,12 +14,14 @@ public class Main {
 
         if (interfaceType == InterfaceType.GUI) {
             System.out.println("Starting GUI...");
-            MainMenu.run();
+            new MainMenuGUI();
 
         } else if (interfaceType == InterfaceType.CLI) {
             System.out.println("Starting CLI...");
-            TicTacToeCLI cli = new TicTacToeCLI();
-            cli.start();
+            MainMenu menu = new MainMenu(new MainMenuCLI());
+            menu.start();
+
+
         }
     }
 }
