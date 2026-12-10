@@ -23,6 +23,12 @@ public class MainMenu {
 
             PlayerType playerType = cli.selectPlayer(online);
 
+            boolean tournamentMode = false;
+
+            if (online) {
+                tournamentMode = cli.selectTournamentMode();
+            }
+
             // GameBuilder creates the required objects.
             // Start the corresponding application.
         }

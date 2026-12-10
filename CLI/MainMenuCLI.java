@@ -58,6 +58,17 @@ public class MainMenuCLI {
         };
     }
 
+    public boolean selectTournamentMode() {
+
+        System.out.println("\n===== TOURNAMENT MODE =====");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+
+        return getChoice(1, 2) == 1;
+    }
+
+
+
     private int getChoice(int min, int max) {
 
         while (true) {
