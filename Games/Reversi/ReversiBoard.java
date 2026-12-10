@@ -25,9 +25,15 @@ public class ReversiBoard implements Board{
 
     @Override
     public void printBoard() {
-        for (String[] row : board) {
-            for (String cell : row) {
-                System.out.print( "[" + cell + "]");
+        System.out.print("   ");
+        for (int row = 0; row < board.length; row++) {
+            System.out.print(" " + (row + 1) + " ");
+        }
+        System.out.println();
+        for (int column = 0; column < board[0].length; column++) {
+            System.out.print(" " + (column + 1) + " ");
+            for (int row = 0; row < board.length; row++) {
+                System.out.print("[" + board[row][column] + "]");
             }
             System.out.println();
         }
